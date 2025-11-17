@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: travel-frontend-nodeport
+  labels:
+    app: travel-frontend
+spec:
+  type: NodePort
+  selector:
+    app: travel-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
+      protocol: TCP
+      name: http
